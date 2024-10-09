@@ -7,26 +7,29 @@ As a user, I want to see an error message if my login credentials are incorrect 
 2. Display an error message for incorrect credentials.
 
 ### Implementation Steps
-### 1. Error Handling Logic:
+#### 1. Error Handling Logic:
 
 * In the login() function of app.py, check if the entered email and password match any user in the database.
 * If there is no match, flash an error message indicating invalid credentials.
 
-'''python
+```python
+
 if user:
     session['username'] = user[0]
     return redirect(url_for('welcome'))
 else:
     flash("Invalid email or password")
     redirect(url_for('login'))
-'''
+```
 
-### 2.Error Message Display:
+
+#### 2.Error Message Display:
 
 * Use Flask's flash() function to show an error message on the login page when the credentials are invalid.
 #### Code Changes
 * login.html :
-'''{% with messages = get_flashed_messages() %}
+```
+{% with messages = get_flashed_messages() %}
     {% if messages %}
         <ul>
         {% for message in messages %}
@@ -35,7 +38,7 @@ else:
         </ul>
     {% endif %}
 {% endwith %}
-'''
+```
 
 ## User Story 2: Password Reset Functionality
 
@@ -50,55 +53,63 @@ else:
 
 ### Implementation Steps
 
-### 1. Generate Reset Token:
+#### 1. Generate Reset Token:
 
 #### Create a function GenerateResetLink() in services.py that generates a secure token and stores it with an expiration time.
 
-'''def GenerateResetLink(email, reset_tokens):
+```
+def GenerateResetLink(email, reset_tokens):
     token = secrets.token_urlsafe()
     expiration = datetime.utcnow() + timedelta(minutes=5)
     reset_tokens[token] = (email, expiration)
-    return f"http://{hostIp}:8097/reset_password/{token}?email={email}"'''
+    return f"http://{hostIp}:8097/reset_password/{token}?email={email}"
+```
 
-### 2. Send Reset Link via Email:
+
+#### 2. Send Reset Link via Email:
 
 *  Call the send_reset_email() function in the forgot_password() route after checking if the user exists.
 
-'''if CheckUser(email):
+```
+if CheckUser(email):
     reset_link = GenerateResetLink(email, reset_tokens)
     send_reset_email(email, reset_link)
-    return "A password reset link has been sent to your email."'''
+    return "A password reset link has been sent to your email."
+```
 
-### 3. Frontend for New Password Input:
+#### 3. Frontend for New Password Input:
 
 Create resetpassword.html for users to enter their new password after clicking the reset link.
-'''
+
+```
 <form action="{{url_for('newPassword')}}" method="POST">
     <input type="email" value="{{email}}" name="email" placeholder="Enter email" >
     <input type="text" autocomplete="off" name="password" placeholder="Enter new password">
     <input type="submit" value="Change Password">
 </form>
-'''
+```
 
-### 4. Token Validation Logic:
+#### 4. Token Validation Logic:
 * In the reset_password() route, check if the token is valid and has not expired before allowing the password reset.
-'''
+
+```
 if datetime.utcnow() > expiration:
     flash('The reset link has expired. Please request a new one.', 'danger')
     return redirect(url_for('forgot_password'))
-'''
+```
 
-###5. Update Password:
+#### 5. Update Password:
 * In the newPassword() route, update the user's password in the database.
-'''
+```
 query = f'''UPDATE users SET password ='{password}' WHERE email= '{email}' '''
-'''
+```
 
 ### Code Changes
 * forgot_password.html:
-A simple form to enter the email for password reset.
+##### A simple form to enter the email for password reset.
 * resetpassword.html:
-'''
+```
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,7 +126,8 @@ A simple form to enter the email for password reset.
     </form>
 </body>
 </html>
-'''
+```
+
 ### Database Interaction
 #### The user's new password will be updated in splitwise.db once they submit their new password through the form.
 
