@@ -1,6 +1,8 @@
+
+##   Sprint 1: User Stories and Implementation
 ###  User Story 1: Error Handling for Login Credentials
 
-As a user, I want to see an error message if my login credentials are incorrect so that I can try again.
+#### As a user, I want to see an error message if my login credentials are incorrect so that I can try again.
 
 ### Acceptance Criteria
 1. Implement error handling for incorrect login details.
@@ -12,6 +14,7 @@ As a user, I want to see an error message if my login credentials are incorrect 
 * In the login() function of app.py, check if the entered email and password match any user in the database.
 * If there is no match, flash an error message indicating invalid credentials.
 
+* app.py
 ```python
 
 if user:
@@ -23,12 +26,12 @@ else:
 ```
 
 
-#### 2.Error Message Display:
+#### 2.Display Error Message:
 
 * Use Flask's flash() function to show an error message on the login page when the credentials are invalid.
 #### Code Changes
 * login.html :
-```
+```html
 {% with messages = get_flashed_messages() %}
     {% if messages %}
         <ul>
@@ -45,11 +48,11 @@ else:
 #### As a user, I want to reset my password if I forget it so that I can regain access to my account.
 
 ### Acceptance Criteria
-* Write backend code to generate and store a secure reset token with an expiration time.
-* Implement functionality to send the reset link via email to the user's registered address.
-* Build the frontend where users input a new password after following the link.
-* Write logic to validate the token and check its expiration before resetting the password.
-* Implement backend logic to update the password securely and invalidate the token.
+* 1.Write backend code to generate and store a secure reset token with an expiration time.
+* 2.Implement functionality to send the reset link via email to the user's registered address.
+* 3.Build the frontend where users input a new password after following the link.
+* 4.Write logic to validate the token and check its expiration before resetting the password.
+* 5.Implement backend logic to update the password securely and invalidate the token.
 
 ### Implementation Steps
 
@@ -57,7 +60,7 @@ else:
 
 #### Create a function GenerateResetLink() in services.py that generates a secure token and stores it with an expiration time.
 
-```
+```python
 def GenerateResetLink(email, reset_tokens):
     token = secrets.token_urlsafe()
     expiration = datetime.utcnow() + timedelta(minutes=5)
@@ -70,7 +73,7 @@ def GenerateResetLink(email, reset_tokens):
 
 *  Call the send_reset_email() function in the forgot_password() route after checking if the user exists.
 
-```
+```python
 if CheckUser(email):
     reset_link = GenerateResetLink(email, reset_tokens)
     send_reset_email(email, reset_link)
@@ -81,7 +84,7 @@ if CheckUser(email):
 
 Create resetpassword.html for users to enter their new password after clicking the reset link.
 
-```
+```html
 <form action="{{url_for('newPassword')}}" method="POST">
     <input type="email" value="{{email}}" name="email" placeholder="Enter email" >
     <input type="text" autocomplete="off" name="password" placeholder="Enter new password">
@@ -92,7 +95,7 @@ Create resetpassword.html for users to enter their new password after clicking t
 #### 4. Token Validation Logic:
 * In the reset_password() route, check if the token is valid and has not expired before allowing the password reset.
 
-```
+```python
 if datetime.utcnow() > expiration:
     flash('The reset link has expired. Please request a new one.', 'danger')
     return redirect(url_for('forgot_password'))
@@ -100,15 +103,15 @@ if datetime.utcnow() > expiration:
 
 #### 5. Update Password:
 * In the newPassword() route, update the user's password in the database.
-```
+```database
 query = f'''UPDATE users SET password ='{password}' WHERE email= '{email}' '''
 ```
 
-### Code Changes
+### Code Modifications:
 * forgot_password.html:
 ##### A simple form to enter the email for password reset.
 * resetpassword.html:
-```
+```html
 
 <!DOCTYPE html>
 <html lang="en">
@@ -132,4 +135,40 @@ query = f'''UPDATE users SET password ='{password}' WHERE email= '{email}' '''
 #### The user's new password will be updated in splitwise.db once they submit their new password through the form.
 
 
+### Additional Code Implementations:
+### Database Setup:
+* The database contains a users table with fields for email, password, name, and phone.
 
+```python
+def init_db():
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+
+    # Create users table with email, password, name, and phone number
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL UNIQUE,
+            password TEXT NOT NULL,
+            name TEXT NOT NULL,
+            phone TEXT NOT NULL
+        )
+    ''')
+    conn.commit()
+    conn.close()
+```
+
+
+
+### Routes:
+#### 1. Login Route:
+* Handles user login and session management.
+
+#### 2. Forgot Password Route:
+* Generates and sends password reset links via email.
+
+#### 3.Reset Password Route:
+* Validates reset token and allows users to update their password.
+
+#### 4.New Password Route:
+* Updates the user’s password in the database after validation.
