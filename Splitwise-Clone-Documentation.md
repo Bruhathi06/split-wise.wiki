@@ -11,6 +11,7 @@ The Splitwise clone application is designed to allow users to split expenses, ma
 * Users can request a password reset if they forget their password.
 * A reset link is sent via email, and users can create a new password using that link.
 
+
 ## Implementation Highlights
 ### 1. User Registration
 * Users fill out a registration form that collects their email, password, name, and phone number.
