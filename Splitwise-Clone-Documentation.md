@@ -26,10 +26,12 @@ cursor.execute('INSERT INTO users (email, password, name, phone) VALUES (?, ?, ?
 * Users provide their email and password to log in.
 * If credentials are incorrect, an error message is displayed.
 
+
 ``` python
 if not user:
     flash("Invalid email or password", "danger")
 '''
+
 
 ### 3. Password Reset Functionality
 * A secure token is generated when users request a password reset, and it is sent via email with an expiration time.
