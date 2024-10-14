@@ -1,19 +1,34 @@
 
 ## Overview
 
-The Splitwise clone application is designed to allow users to split expenses, manage their accounts, and handle basic user authentication. This documentation outlines the key features, including user registration, login, and password reset functionalities. The backend logic uses Flask for web handling and SQLite for database management.
+The Splitwise clone application is designed to allow users to split expenses, manage their accounts, and handle basic user authentication. This documentation outlines the key features, including user registration, login, password reset functionalities, and profile management. The backend logic uses Flask for web handling and SQLite for database management.
 
 ## Key Features
-### 1. User Authentication
+### Sign In / Sign Up Page
+** 1. User Authentication:**
 * Users can sign up and log in using their email and password.
-* Passwords are securely stored in the SQLite database
-### 2. Password Reset
+* Passwords are securely stored in the SQLite database.
+
+** 2. Password Reset:**
 * Users can request a password reset if they forget their password.
-* A reset link is sent via email, and users can create a new password using that link.
-### 3. User Profile Management
-* **Update Name:** Allows users to modify their displayed name.
-* **Upload/Change Profile Picture:** Users can upload or update their profile photo.
-* **Generate QR Code:** A QR code is generated for easy access to the user's profile.
+* A reset link is sent via email, allowing users to create a new password using that link.
+
+### Home Page
+** 1. User Profile Management:**
+* Update Name: Allows users to modify their displayed name.
+* Upload/Change Profile Picture: Users can upload or update their profile photo.
+* Generate QR Code: A QR code is generated for easy access to the user's profile.
+
+** 2. Friends Management:**
+* Add, update, and view friends with details like name, phone, and email.
+* Prevents duplicate entries by ensuring unique friend names.
+
+** 3. Groups Management:**
+* Create and manage groups and add friends to groups.
+* View all groups and their members.
+
+** 4. Account and Activity Pages:**
+* Placeholder routes for viewing account details and tracking recent activities.
 
 
 ## Implementation Highlights
@@ -51,6 +66,13 @@ reset_tokens[token] = (email, expiration)
 * Users can view and edit their profile, including updating their name and profile picture.
 * A QR code feature helps users share or access their profile easily.
 
+### Friends Management:
+
+* Users can add, update, and view friends along with their details (name, phone, email) while preventing duplicates.
+
+### Groups Management:
+
+* Users can create and manage groups and add friends to them, along with viewing all group members.
 
 ## Database Structure
 The SQLite database contains a `users` table with the following fields:
