@@ -5,7 +5,7 @@ The Splitwise clone application is designed to allow users to split expenses, ma
 
 ## Key Features
 ### Sign In / Sign Up Page
-** 1. User Authentication:**
+**1. User Authentication:** 
 * Users can sign up and log in using their email and password.
 * Passwords are securely stored in the SQLite database.
 
