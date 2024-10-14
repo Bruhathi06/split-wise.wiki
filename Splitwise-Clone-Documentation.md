@@ -44,8 +44,12 @@ reset_tokens[token] = (email, expiration)
 
 
 ## Database Structure
-The SQLite database stores **user** details in the following format:
-* **Users Table**: Stores email, password, name, and phone number.
+The SQLite database contains a `users` table with the following fields:
+- **email**
+- **password**
+- **name**
+- **phone number**
+
 
 
 ## Routes Overview
