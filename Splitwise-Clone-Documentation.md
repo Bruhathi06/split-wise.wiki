@@ -9,25 +9,25 @@ The Splitwise clone application is designed to allow users to split expenses, ma
 * Users can sign up and log in using their email and password.
 * Passwords are securely stored in the SQLite database.
 
-** 2. Password Reset:**
+**2. Password Reset:**
 * Users can request a password reset if they forget their password.
 * A reset link is sent via email, allowing users to create a new password using that link.
 
 ### Home Page
-** 1. User Profile Management:**
+**1. User Profile Management:**
 * Update Name: Allows users to modify their displayed name.
 * Upload/Change Profile Picture: Users can upload or update their profile photo.
 * Generate QR Code: A QR code is generated for easy access to the user's profile.
 
-** 2. Friends Management:**
+**2. Friends Management:**
 * Add, update, and view friends with details like name, phone, and email.
 * Prevents duplicate entries by ensuring unique friend names.
 
-** 3. Groups Management:**
+**3. Groups Management:**
 * Create and manage groups and add friends to groups.
 * View all groups and their members.
 
-** 4. Account and Activity Pages:**
+**4. Account and Activity Pages:**
 * Placeholder routes for viewing account details and tracking recent activities.
 
 
@@ -86,7 +86,7 @@ The SQLite database contains a `users` table with the following fields:
 ## Routes Overview
 1. **Login Route**: Handles user login and manages sessions.
 2. **Registration Route**: Allows new users to sign up and stores their details in the database.
-3.** Forgot Password Route**: Sends an email with a reset link to users who have forgotten their password.
+3.**Forgot Password Route**: Sends an email with a reset link to users who have forgotten their password.
 4. **Password Reset Route**: Allows users to securely update their password after validating the reset token.
 
 
