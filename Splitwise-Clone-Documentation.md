@@ -10,7 +10,7 @@ The Splitwise clone application is designed to allow users to split expenses, ma
 ### 2. Password Reset
 * Users can request a password reset if they forget their password.
 * A reset link is sent via email, and users can create a new password using that link.
-### 3. Contact Us Form
+### 3. User Profile Management
 * **Update Name:** Allows users to modify their displayed name.
 * **Upload/Change Profile Picture:** Users can upload or update their profile photo.
 * **Generate QR Code:** A QR code is generated for easy access to the user's profile.
