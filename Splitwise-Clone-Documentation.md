@@ -1,5 +1,5 @@
 
-# Overview
+## Overview
 
 The Splitwise clone application is designed to allow users to split expenses, manage their accounts, and handle basic user authentication. This documentation outlines the key features, including user registration, login, and password reset functionalities. The backend logic uses Flask for web handling and SQLite for database management.
 
