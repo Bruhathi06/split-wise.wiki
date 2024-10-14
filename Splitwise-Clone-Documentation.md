@@ -24,7 +24,7 @@ cursor.execute('INSERT INTO users (email, password, name, phone) VALUES (?, ?, ?
 
 ### 2. Login with Error Handling
 * Users provide their email and password to log in.
-* If credentials are incorrect, an error message is displayed.
+* If credentials are incorrect, an error message is displayed, , allowing them to try again.
 
 
 ``` python
