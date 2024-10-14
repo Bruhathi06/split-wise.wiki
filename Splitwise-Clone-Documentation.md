@@ -70,7 +70,7 @@ reset_tokens[token] = (email, expiration)
 
 * Users can add, update, and view friends along with their details (name, phone, email) while preventing duplicates.
 
-### 5.Groups Management:
+### 6.Groups Management:
 
 * Users can create and manage groups and add friends to them, along with viewing all group members.
 
