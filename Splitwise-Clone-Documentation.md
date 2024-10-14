@@ -30,7 +30,7 @@ cursor.execute('INSERT INTO users (email, password, name, phone) VALUES (?, ?, ?
 ``` python
 if not user:
     flash("Invalid email or password", "danger")
-'''
+```
 
 
 ### 3. Password Reset Functionality
