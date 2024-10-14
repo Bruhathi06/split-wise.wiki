@@ -66,11 +66,11 @@ reset_tokens[token] = (email, expiration)
 * Users can view and edit their profile, including updating their name and profile picture.
 * A QR code feature helps users share or access their profile easily.
 
-### Friends Management:
+### 5.Friends Management:
 
 * Users can add, update, and view friends along with their details (name, phone, email) while preventing duplicates.
 
-### Groups Management:
+### 5.Groups Management:
 
 * Users can create and manage groups and add friends to them, along with viewing all group members.
 
