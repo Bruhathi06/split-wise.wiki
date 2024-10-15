@@ -76,37 +76,38 @@ reset_tokens[token] = (email, expiration)
 
 ## Database Structure
 The SQLite database contains the following tables:
-* **Users:**
-- **email**
-- **password**
-- **name**
-- **phone number**
 
-* **friends:**
-- **id (INTEGER, Primary Key, Auto-Increment)**
-- **name (TEXT, Not Null, Unique)**
-- **phone (TEXT)**
-- **email (TEXT)**
+### Users
+- **email** (TEXT, Primary Key)
+- **password** (TEXT)
+- **name** (TEXT)
+- **phone** (TEXT)
 
-* **groups:**
-- **id (INTEGER, Primary Key, Auto-Increment)**
-- **name (TEXT, Not Null, Unique)**
+### Friends
+- **id** (INTEGER, Primary Key, Auto-Increment)
+- **name** (TEXT, Not Null, Unique)
+- **phone** (TEXT)
+- **email** (TEXT)
 
-* **groups:**
-- **id (INTEGER, Primary Key, Auto-Increment)**
-- **name (TEXT, Not Null, Unique)**
+### Groups
+- **id** (INTEGER, Primary Key, Auto-Increment)
+- **name** (TEXT, Not Null)
 
-* **groups_members:**
--group_name (TEXT, Foreign Key referencing groups)
--member_name (TEXT, Foreign Key referencing friends)
--Composite Primary Key: (group_name, member_name)
+### Group Members
+- **group_name** (TEXT, Foreign Key referencing groups)
+- **member_name** (TEXT, Foreign Key referencing friends)
+- **Composite Primary Key**: (group_name, member_name)
 
 
 ## Routes Overview
 1. **Login Route**: Handles user login and manages sessions.
+
 2. **Registration Route**: Allows new users to sign up and stores their details in the database.
-3.**Forgot Password Route**: Sends an email with a reset link to users who have forgotten their password.
+
+3. **Forgot Password Route**: Sends an email with a reset link to users who have forgotten their password.
+
 4. **Password Reset Route**: Allows users to securely update their password after validating the reset token.
+
 5. **Profile Management Route**: Users can view and edit their profiles, including options to update their name and profile picture and generate a QR code.
 6. **Friends Management Route**:
 * /friends: Displays all friends.
