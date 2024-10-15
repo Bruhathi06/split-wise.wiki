@@ -77,23 +77,23 @@ reset_tokens[token] = (email, expiration)
 ## Database Structure
 The SQLite database contains the following tables:
 
-*  **Users**
+1.  **Users**
 - **email** (TEXT, Primary Key)
 - **password** (TEXT)
 - **name** (TEXT)
 - **phone** (TEXT)
 
-*  **Friends**
+2.  **Friends**
 - **id** (INTEGER, Primary Key, Auto-Increment)
 - **name** (TEXT, Not Null, Unique)
 - **phone** (TEXT)
 - **email** (TEXT)
 
-*  **Groups**
+3.  **Groups**
 - **id** (INTEGER, Primary Key, Auto-Increment)
 - **name** (TEXT, Not Null)
 
-*  **Group Members**
+4.  **Group Members**
 - **group_name** (TEXT, Foreign Key referencing groups)
 - **member_name** (TEXT, Foreign Key referencing friends)
 - **Composite Primary Key**: (group_name, member_name)
