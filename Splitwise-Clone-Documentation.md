@@ -75,11 +75,13 @@ reset_tokens[token] = (email, expiration)
 * Users can create and manage groups and add friends to them, along with viewing all group members.
 
 ## Database Structure
-The SQLite database contains a `users` table with the following fields:
+The SQLite database contains the following tables:
+* **Users:**
 - **email**
 - **password**
 - **name**
 - **phone number**
+
 
 
 
@@ -88,5 +90,15 @@ The SQLite database contains a `users` table with the following fields:
 2. **Registration Route**: Allows new users to sign up and stores their details in the database.
 3.**Forgot Password Route**: Sends an email with a reset link to users who have forgotten their password.
 4. **Password Reset Route**: Allows users to securely update their password after validating the reset token.
-
-
+5.**Profile Management Route**: Users can view and edit their profiles, including options to update their name and profile picture and generate a QR code.
+6.**Friends Management Route**:
+* /friends: Displays all friends.
+* /add_friend [POST]: Adds or updates a friend's information (name, phone, email).
+7.**Groups Management Route**:
+* /groups: Displays all groups and their members.
+* /add_to_group [POST]: Adds a friend to a group.
+8.**Account and Activity Route**:
+* /account: Displays account details (placeholder).
+* /activity: Displays recent activities (placeholder).
+9.**Add Page (/add)**:
+* Displays the form for adding friends or groups.
