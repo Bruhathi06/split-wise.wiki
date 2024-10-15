@@ -62,15 +62,15 @@ expiration = datetime.utcnow() + timedelta(minutes=5)
 reset_tokens[token] = (email, expiration)
 ```
 
-### 4.User Profile
+### 4. User Profile
 * Users can view and edit their profile, including updating their name and profile picture.
 * A QR code feature helps users share or access their profile easily.
 
-### 5.Friends Management:
+### 5. Friends Management:
 
 * Users can add, update, and view friends along with their details (name, phone, email) while preventing duplicates.
 
-### 6.Groups Management:
+### 6. Groups Management:
 
 * Users can create and manage groups and add friends to them, along with viewing all group members.
 
@@ -82,7 +82,24 @@ The SQLite database contains the following tables:
 - **name**
 - **phone number**
 
+* **friends:**
+- **id (INTEGER, Primary Key, Auto-Increment)**
+- **name (TEXT, Not Null, Unique)**
+- **phone (TEXT)**
+- **email (TEXT)**
 
+* **groups:**
+- **id (INTEGER, Primary Key, Auto-Increment)**
+- **name (TEXT, Not Null, Unique)**
+
+* **groups:**
+- **id (INTEGER, Primary Key, Auto-Increment)**
+- **name (TEXT, Not Null, Unique)**
+
+* **groups_members:**
+-group_name (TEXT, Foreign Key referencing groups)
+-member_name (TEXT, Foreign Key referencing friends)
+-Composite Primary Key: (group_name, member_name)
 
 
 ## Routes Overview
@@ -90,15 +107,15 @@ The SQLite database contains the following tables:
 2. **Registration Route**: Allows new users to sign up and stores their details in the database.
 3.**Forgot Password Route**: Sends an email with a reset link to users who have forgotten their password.
 4. **Password Reset Route**: Allows users to securely update their password after validating the reset token.
-5.**Profile Management Route**: Users can view and edit their profiles, including options to update their name and profile picture and generate a QR code.
-6.**Friends Management Route**:
+5. **Profile Management Route**: Users can view and edit their profiles, including options to update their name and profile picture and generate a QR code.
+6. **Friends Management Route**:
 * /friends: Displays all friends.
 * /add_friend [POST]: Adds or updates a friend's information (name, phone, email).
-7.**Groups Management Route**:
+7. **Groups Management Route**:
 * /groups: Displays all groups and their members.
 * /add_to_group [POST]: Adds a friend to a group.
-8.**Account and Activity Route**:
+8. **Account and Activity Route**:
 * /account: Displays account details (placeholder).
 * /activity: Displays recent activities (placeholder).
-9.**Add Page (/add)**:
+9. **Add Page (/add)**:
 * Displays the form for adding friends or groups.
