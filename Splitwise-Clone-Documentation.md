@@ -66,9 +66,49 @@ reset_tokens[token] = (email, expiration)
 * Users can view and edit their profile, including updating their name and profile picture.
 * A QR code feature helps users share or access their profile easily.
 
-### 5. Friends Management:
+## 5. Friends Management:
 
-* Users can add, update, and view friends along with their details (name, phone, email) while preventing duplicates.
+### Overview of Friends Management
+The Friends Management section enables users to manage their contacts within the Splitwise Clone app. Users can add friends, keep track of shared expenses, and view transaction histories, making it easier to manage expenses and settle dues.
+
+### Friends Management Functionalities
+**1. Adding Friends and Viewing Friends List**
+* Users can add friends from the existing contact list in the app, displayed in a streamlined list format for easy selection.
+* Upon adding, friends appear in the user’s list, available for expense tracking.
+
+**2. Adding an Expense and Splitting the Bill Between Two Friends**
+* Users can select two friends to split a bill, specifying the total expense amount.
+* The expense will automatically calculate each friend’s share, storing the details in the database for transparency and easy tracking.
+
+**3. Expense and History Tracking**
+* Users can add expenses linked to specific friends, which splits the total amount between the users involved.
+* The History page displays a breakdown of expenses, showing who paid, the total amount, and any amounts owed.
+
+### Route Details
+**1. /friendsOptions/<username>**
+* This route displays the options under Friends Management, like adding a friend or viewing the friends list, based on the current user’s ID (curId).
+
+**2. /addFriend/<username>**
+* Adds a friend to the user’s friend list. It checks the database to ensure no duplicate entries and displays the list of available users who can be added.
+
+**3. /addExpense**
+* Allows users to enter expense details, select two friends, and record the shared amount. Updates the database with the expense details.
+
+**4. /history**
+* Displays the transaction history for the current user, summarizing shared expenses and amounts owed or due.
+
+### UI Pages Overview
+1. friends.html
+* Displays friend options and manages friend-related tasks, such as adding new friends or viewing existing contacts.
+
+2. friendslist.html
+* Shows a detailed list of friends for easy access to individual contact details and expense records.
+
+3. expense.html
+* Provides an interface for users to enter expense details, select two friends, and specify the shared expense values.
+
+4. history.html
+* Shows the history of expenses, with details on the total amount, who paid, and balances owed, offering transparency in transactions.
 
 ### 6. Groups Management:
 
