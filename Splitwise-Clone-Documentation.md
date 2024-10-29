@@ -112,7 +112,67 @@ The Friends Management section enables users to manage their contacts within the
 
 ### 6. Groups Management:
 
-* Users can create and manage groups and add friends to them, along with viewing all group members.
+## Overview of Groups Management:
+
+The Groups feature in this application allows users to create, view, and manage groups for splitting expenses. Below is an overview of how each part of the groups feature is implemented, including the relevant routes and their functionality.
+
+**Database Structure**
+The following tables are used to store group-related information:
+
+**groups_table:** Stores the group names.
+
+**group_name:** The unique name of the group (Primary Key).
+**members: **Stores information about the members of each group.
+
+**id:** The unique ID of the member (Primary Key).
+**group_name:** The name of the group the member belongs to (Foreign Key referencing groups_table).
+**name:** The name of the group member.
+**phone:** The phone number of the group member.
+**email:** The email address of the group member.
+**expenses: **Stores information about expenses split among group members.
+
+**id:** The unique ID of the expense (Primary Key).
+**group_name:** The name of the group for the expense (Foreign Key referencing groups_table).
+**category: **The category of the expense.
+**total_amount:** The total amount of the expense.
+**split_amounts:** A JSON string representing how the total amount is split among the group members.
+
+### Routes and Functionalities
+**1. /groups (Groups Overview)**
+
+* Purpose: Display the main groups page, which provides options to create groups, view existing groups, and split expenses.
+Template: groups.html
+* Access: Only accessible if the user is logged in.
+**2. /create_group (Create Group)**
+
+* Method: GET and POST
+* Purpose: Allows the user to create a new group by providing a unique group name and member details.
+* Template: create_group.html
+* **Functionality**:
+On a POST request, the group name, member names, phone numbers, and email addresses are collected.
+The group information is stored in the groups_table, and each member's information is stored in the members table.
+If the group name already exists, an error message is displayed.
+**3. /view_groups (View Groups)**
+
+* Method: GET
+* Purpose: Displays all the existing groups along with the members in each group.
+* Template: view_groups.html
+* **Functionality**:
+Fetches all groups from the groups_table and for each group, fetches its members from the members table.
+Displays the group name and the list of its members (name, phone, email).
+**4. /split_expense (Split Expense)**
+
+* Method: GET and POST
+* Purpose: Allows users to split an expense among group members.
+* Template: split_expense.html and split_result.html
+* **Functionality**:
+On a GET request, displays a list of groups for the user to select from.
+On a POST request, the user selects a group, specifies the expense category, and the total amount.
+The total amount is split equally among the members of the group.
+The split information is saved in the expenses table, and the split result is displayed to the user.
+**Error Handling**
+1. Duplicate Group Names: If a user attempts to create a group with a name that already exists, they receive an error message to choose a different group name.
+2. Empty Group: When attempting to split an expense, if no members are found for the selected group, an error message is displayed asking the user to add members before proceeding.
 
 ## Database Structure
 The SQLite database contains the following tables:
