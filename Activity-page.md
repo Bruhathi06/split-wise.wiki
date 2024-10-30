@@ -1,5 +1,6 @@
 **Activity Page Documentation**
-Overview
+**Overview**
+
 The activity page in this application is a key feature that allows users to view a comprehensive history of their transactions, including individual expenses with friends and shared expenses in groups. This page helps users analyze spending patterns over time.
 
 **User Stories**
@@ -11,21 +12,24 @@ The home page should display a welcome message and options for navigation, inclu
 As a user, I want to view a detailed history of my past transactions so that I can keep track of my spending patterns over time.
 
 **Acceptance Criteria:**
+
 Users can view a chronological list of all past transactions, separated into individual and group expenses.
 Each transaction entry should display details such as date, category, amount spent, and specific breakdowns for bills paid and owed.
 The page should allow users to view transaction categories and trends to analyze their spending patterns.
+
 Route: /activity
 Method: GET
 Purpose: Displays a history of all transactions (both friend-related and group-related) for the logged-in user.
 Template Rendered: activity.html
 Functionality
-**Redirect to Home Page Post-Login**
+Redirect to Home Page Post-Login
 
 Once logged in, the user is automatically redirected to the home page (home.html).
 The home page includes options for users to navigate to the activity page, where they can view their transaction history.
 Transaction History Retrieval
 
-Friend Transactions: Fetches records from the expense table where the logged-in user is either the payer (creator) or the recipient (partner) of a transaction. This query retrieves:
+**Friend Transactions:**
+ Fetches records from the expense table where the logged-in user is either the payer (creator) or the recipient (partner) of a transaction. This query retrieves:
 Transaction name (expense name),
 Amount spent,
 Amount paid by the user,
@@ -48,7 +52,7 @@ The activity.html template displays each transaction under its respective folder
 Key transaction details—such as transaction name, amount spent, bills paid, bills owed, and date—are rendered in an organized format.
 An optional summary chart visualizes the user's spending patterns.
 
-****Template (activity.html) Structure****
+**Template (activity.html) Structure**
 The activity.html template uses Jinja to render transaction details under individual category folders:
 
 Folder Layout by Category: Each transaction is grouped by its category, such as "Food," "Electricity," etc.
