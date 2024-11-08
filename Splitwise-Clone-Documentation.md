@@ -84,6 +84,27 @@ The Friends Management section enables users to manage their contacts within the
 * Users can add expenses linked to specific friends, which splits the total amount between the users involved.
 * The History page displays a breakdown of expenses, showing who paid, the total amount, and any amounts owed.
 
+**4. Detailed Transaction Tracking for Splitting Expenses**
+Each transaction now includes the following fields:
+* Payer: The person who initially covered the expense.
+* Recipient: The friend who owes a share of the expense.
+* Transaction Date: The date the expense was recorded, allowing for chronological tracking.
+* Category: The type of expense (e.g., groceries, utilities) to give users better context.
+* Amount: The total amount of the transaction and each user's share.
+These details provide users with a comprehensive view of expenses, supporting more organized tracking and management.
+
+**Enhanced History View**
+* Layout: The History page layout has been updated to display each transaction in a structured format, with clear labels for the payer, recipient, date, 
+  category, and amount.
+* Sorting: Transactions are displayed chronologically by date, helping users easily review recent expenses and identify pending dues.
+* Transparency: Each entry clearly shows who paid, who owes, and the amount owed, enabling better accountability.
+
+**Backend Logic**
+* **Database Modifications:** Added a new transaction_date field to the friends_expenses table to store the date of each transaction. This supports accurate date-based tracking of expenses.
+* **Expense Calculation:** Implemented backend functions to split expenses equally among friends and store each participant’s share along with other transaction details.
+* **Data Retrieval:** Optimized queries to retrieve comprehensive transaction data, including payer, recipient, date, category, and amount, for accurate display on the History page.
+
+
 ### Route Details
 **1. /friendsOptions/<username>**
 * This route displays the options under Friends Management, like adding a friend or viewing the friends list, based on the current user’s ID (curId).
