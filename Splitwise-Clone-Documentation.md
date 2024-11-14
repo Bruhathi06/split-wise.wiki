@@ -267,3 +267,109 @@ Viewing the Profile: The home route displays the user’s profile.
 Updating the Profile: You can update the user's name using a simple form.
 Submitting a Contact Message: The route allows users to submit a contact form with their name, email, and message.
 
+###User Activity Feature
+##Overview
+The User Activity feature in this application allows users to view a summary of their recent financial activities, including both expenses shared with friends and group expenses. This feature is crucial for users to keep track of their financial engagements and obligations.
+
+##Database Structure
+The following tables are utilized to store user activities:
+
+expense:
+
+expensename: The name of the transaction.
+total: The total amount of the expense.
+creatoramount: The amount paid by the user who created the expense.
+partneramount: The amount owed by the partner.
+creatorid: ID of the user who paid the expense.
+partnerid: ID of the partner involved in the expense.
+createdon: The date the expense was created.
+group_expenses:
+
+group_name: The name of the group.
+category: The category of the expense (e.g., food, transportation).
+total_amount: The total amount for the group expense.
+payer: The username of the person who paid.
+date: The date the expense was created.
+user_activity:
+
+entity_id: The ID associated with either a friend or group activity.
+activity_type: Specifies whether the activity is related to a friend or a group.
+description: A brief description of the activity.
+amount: The amount involved in the activity.
+user_share: The amount owed or paid by the user.
+date: The date of the activity.
+Routes and Functionalities
+/user_activity
+Method: GET
+Purpose: Displays the user's recent activities including both friend and group-related transactions.
+Template: user_activity.html
+Access: Only accessible if the user is logged in.
+Functionality:
+Fetches both friend-related and group-related activities from the database.
+Combines the data and displays it as a list with details such as the activity type, description, amount involved, and date.
+If no activity history is found, an appropriate message is displayed.
+The user can view their total expenses, bills paid, and bills owed with clear categorization.
+Error Handling
+If the user is not logged in, they are redirected to the login page.
+If no activities are found for the logged-in user, an informational message is displayed.
+Visualization Feature
+Overview
+The Visualization feature provides users with graphical representations of their expenses. This includes a bar chart displaying expenses across months and a pie chart showing the distribution of expenses by category for a selected month. These visual insights help users analyze their spending patterns effectively.
+
+Database Structure
+The following tables are used to fetch data for visualizations:
+
+expense:
+
+expensename: The name of the transaction.
+total: The total amount of the expense.
+createdon: The date when the expense was created.
+creatorid: The user who paid for the expense.
+group_expenses:
+
+category: The category of the expense.
+total_amount: The total amount of the group expense.
+payer: The username of the person who paid.
+date: The date when the group expense was created.
+Routes and Functionalities
+/visualize
+
+Method: GET and POST
+Purpose: Provides options for visualizing the user’s expenses over time using bar charts and pie charts.
+Template: visualize.html
+Access: Only accessible if the user is logged in.
+Functionality:
+
+Fetches both friend-related and group-related expenses data from the database.
+Displays a bar chart for total expenses per month.
+Allows users to select a specific month to generate a pie chart for that month’s expense categories.
+On selecting a month, redirects to the /generate_pie_chart route.
+/generate_bar_chart
+
+Method: GET
+Purpose: Generates a bar chart displaying the total expenses for each month.
+Returns: An image of the bar chart.
+Functionality:
+
+Fetches the monthly expense data for both friend and group expenses.
+Groups and sums the data by month.
+Displays the total expenses per month in a bar chart with annotations.
+/generate_pie_chart/[string:month](https://github.com/Bruhathi06/split-wise/wiki/Splitwise-Clone-Documentation/_edit)
+
+Method: GET
+Purpose: Generates a pie chart showing the distribution of expenses by category for a selected month.
+Returns: An image of the pie chart.
+Functionality:
+
+Fetches expense data for the selected month.
+Groups expenses by category and calculates the total for each category.
+Displays the data in a pie chart, showing the percentage distribution for each category.
+If the category is "Others," displays a detailed description of the expenses.
+Error Handling
+If the user is not logged in, they are redirected to the login page.
+If no data is available for the selected month, an appropriate message is displayed.
+If no expenses are found, the charts are not generated and a message is shown indicating no data is available.
+Visualization Examples
+Bar Chart: Displays total expenses across different months.
+Pie Chart: Allows users to select a month and displays a breakdown of expenses by category. If the category is "Others," additional descriptions are provided.
+
