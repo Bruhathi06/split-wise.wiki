@@ -267,11 +267,11 @@ Viewing the Profile: The home route displays the user’s profile.
 Updating the Profile: You can update the user's name using a simple form.
 Submitting a Contact Message: The route allows users to submit a contact form with their name, email, and message.
 
-### User Activity Feature
+# User Activity Feature
 ## Overview
 The User Activity feature in this application allows users to view a summary of their recent financial activities, including both expenses shared with friends and group expenses. This feature is crucial for users to keep track of their financial engagements and obligations.
 
-# Database Structure
+## Database Structure
 The following tables are utilized to store user activities:
 
 expense:
@@ -314,8 +314,9 @@ The user can view their total expenses, bills paid, and bills owed with clear ca
 ### Error Handling
 If the user is not logged in, they are redirected to the login page.
 If no activities are found for the logged-in user, an informational message is displayed.
-Visualization Feature
-## Overview
+
+# Visualization Feature
+## Visualization
 The Visualization feature provides users with graphical representations of their expenses. This includes a bar chart displaying expenses across months and a pie chart showing the distribution of expenses by category for a selected month. These visual insights help users analyze their spending patterns effectively.
 
 ## Database Structure
