@@ -242,3 +242,26 @@ The SQLite database contains the following tables:
 * /activity: Displays recent activities (placeholder).
 9. **Add Page (/add)**:
 * Displays the form for adding friends or groups.
+
+### **Design of  User Profile and Contact Us System**
+
+This web application manages a user profile and includes a following options delineated below:
+
+1. Feature to update the Name
+2. Option to upload/change the profile picture
+3. Contact_Us form to escalate the query of the user
+
+This web application allows users to manage their profile and contact the system administrator through a simple form. Built using Flask, it interacts with CSS and HTML for styling and creation of front-end. 
+**Technologies Used**
+A quick overview of the technologies and tools involved in building the project:
+1. **Flask:** A lightweight Python web framework.
+1. **HTML:** Used for creating the front-end user interface (templates).
+1. **CSS:** Used for styling the front-end.
+1. **Visual Studio:** for Running and Testing.
+
+**Purpose**
+This section explains how to use the application, guiding users through basic functionalities:
+Viewing the Profile: The home route displays the user’s profile.
+Updating the Profile: You can update the user's name using a simple form.
+Submitting a Contact Message: The route allows users to submit a contact form with their name, email, and message.
+
