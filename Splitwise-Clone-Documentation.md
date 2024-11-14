@@ -379,13 +379,14 @@ Functionality:
 Bar Chart: Displays total expenses across different months.
 Pie Chart: Allows users to select a month and displays a breakdown of expenses by category. If the category is "Others," additional descriptions are provided.
 
-Documentation for Visualization and Styling of HTML and CSS
+### ### **Visualization and Styling of HTML and CSS**
 
 **Layout and Structure Grid Layout** 
 Cards displayed in a 2-column grid (grid-template-columns: repeat(2, 1fr)). Responsive Design: Layout adjusts automatically for mobile screens with flexible grid.
 
 **Background and Aesthetics Background Image** 
-Set with background-image, blurred using filter: blur(5px) for a soft effect. Background Gradient: Added linear gradient for depth, combined with background image. Content Layering: Content appears above the blurred background using position: relative and z-index
+Set with background-image, blurred using filter: blur(5px) for a soft effect. 
+Background Gradient: Added linear gradient for depth, combined with background image. Content Layering: Content appears above the blurred background using position: relative and z-index
 
 **Card Design and Interactivity Card Style** 
 Cards have a white background, rounded corners, box-shadow, and hover effects. 
@@ -395,7 +396,7 @@ Typography and Text Styling Font: Arial, sans-serif for clean readability.
 Text Shadow and Color: Text shadow used on headings for depth, with green color (#388e3c) for headings and links.
 
 **Button and Link Styling Buttons**
- Green background with hover effect (#388e3c to #45a049). 
+Green background with hover effect (#388e3c to #45a049). 
 Links: Green color with underlined hover effect.
 
 **Navigation and Layout Adjustments Centered Content**
