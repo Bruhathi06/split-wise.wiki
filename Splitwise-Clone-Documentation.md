@@ -271,18 +271,19 @@ Submitting a Contact Message: The route allows users to submit a contact form wi
 ## Overview
 The User Activity feature in this application allows users to view a summary of their recent financial activities, including both expenses shared with friends and group expenses. This feature is crucial for users to keep track of their financial engagements and obligations.
 
-** Database Structure
+# Database Structure
 The following tables are utilized to store user activities:
 
 expense:
 
-expensename: The name of the transaction.
-total: The total amount of the expense.
-creatoramount: The amount paid by the user who created the expense.
-partneramount: The amount owed by the partner.
-creatorid: ID of the user who paid the expense.
-partnerid: ID of the partner involved in the expense.
-createdon: The date the expense was created.
+1. expensename: The name of the transaction.
+2. total: The total amount of the expense.
+3. creatoramount: The amount paid by the user who created the expense.
+4. partneramount: The amount owed by the partner.
+5. creatorid: ID of the user who paid the expense.
+6. partnerid: ID of the partner involved in the expense.
+7. createdon: The date the expense was created.
+
 group_expenses:
 
 group_name: The name of the group.
@@ -290,14 +291,15 @@ category: The category of the expense (e.g., food, transportation).
 total_amount: The total amount for the group expense.
 payer: The username of the person who paid.
 date: The date the expense was created.
+
 user_activity:
 
-entity_id: The ID associated with either a friend or group activity.
-activity_type: Specifies whether the activity is related to a friend or a group.
-description: A brief description of the activity.
-amount: The amount involved in the activity.
-user_share: The amount owed or paid by the user.
-date: The date of the activity.
+1. entity_id: The ID associated with either a friend or group activity.
+2. activity_type: Specifies whether the activity is related to a friend or a group.
+3. description: A brief description of the activity.
+4. amount: The amount involved in the activity.
+5. user_share: The amount owed or paid by the user.
+6. date: The date of the activity.
 Routes and Functionalities
 /user_activity
 Method: GET
@@ -321,24 +323,27 @@ The following tables are used to fetch data for visualizations:
 
 expense:
 
-expensename: The name of the transaction.
-total: The total amount of the expense.
-createdon: The date when the expense was created.
-creatorid: The user who paid for the expense.
+1. expensename: The name of the transaction.
+2. total: The total amount of the expense.
+3. createdon: The date when the expense was created.
+4. creatorid: The user who paid for the expense.
+
 group_expenses:
 
-category: The category of the expense.
-total_amount: The total amount of the group expense.
-payer: The username of the person who paid.
-date: The date when the group expense was created.
+1. category: The category of the expense.
+2. total_amount: The total amount of the group expense.
+3. payer: The username of the person who paid.
+4. date: The date when the group expense was created.
+
 Routes and Functionalities
 /visualize
 
-Method: GET and POST
-Purpose: Provides options for visualizing the user’s expenses over time using bar charts and pie charts.
-Template: visualize.html
-Access: Only accessible if the user is logged in.
-Functionality:
+1. Method: GET and POST
+2. Purpose: Provides options for visualizing the user’s expenses over time using bar charts and pie charts.
+3. Template: visualize.html
+4. Access: Only accessible if the user is logged in.
+
+# Functionality:
 
 Fetches both friend-related and group-related expenses data from the database.
 Displays a bar chart for total expenses per month.
