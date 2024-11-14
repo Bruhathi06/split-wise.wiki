@@ -69,35 +69,33 @@ reset_tokens[token] = (email, expiration)
 ## 5. Friends Management:
 
 ### Overview of Friends Management
-The Friends Management section enables users to manage their contacts within the Splitwise Clone app. Users can add friends, keep track of shared expenses, and view transaction histories, making it easier to manage expenses and settle dues.
+The Friends Management section in the Splitwise Clone app enables users to manage their contacts, track shared expenses, and view detailed transaction histories, simplifying the process of managing expenses with friends.
 
 ### Friends Management Functionalities
 **1. Adding Friends and Viewing Friends List**
-* Users can add friends from the existing contact list in the app, displayed in a streamlined list format for easy selection.
-* Upon adding, friends appear in the user’s list, available for expense tracking.
+* Users can add friends from the existing contact list, which appears in a streamlined format for easy selection and expense tracking.
 
-**2. Adding an Expense and Splitting the Bill Between Two Friends**
-* Users can select two friends to split a bill, specifying the total expense amount.
-* The expense will automatically calculate each friend’s share, storing the details in the database for transparency and easy tracking.
+**2. Adding an Expense and Splitting the Bill Between Two People**
+* As a user, you can select one friend to split a bill with, making it a two-person expense. You can either log in to record the expense you paid with your friend or have your friend log in to record an expense they covered with you. This setup ensures that each expense is tracked accurately between two 
+people and is recorded in the database for transparency and easy reference.
+
 
 **3. Expense and History Tracking**
-* Users can add expenses linked to specific friends, which splits the total amount between the users involved.
-* The History page displays a breakdown of expenses, showing who paid, the total amount, and any amounts owed.
+* The History page provides a breakdown of expenses linked to each friend, displaying details such as who paid, the total amount, and any amounts owed. Users can easily track and settle dues with each friend.
 
-**4. Detailed Transaction Tracking for Splitting Expenses**
-Each transaction now includes the following fields:
-* Payer: The person who initially covered the expense.
+**4. Detailed Transaction Tracking**
+Each transaction includes fields like:
+* Payer: The person who initially paid the expense.
 * Recipient: The friend who owes a share of the expense.
-* Transaction Date: The date the expense was recorded, allowing for chronological tracking.
-* Category: The type of expense (e.g., groceries, utilities) to give users better context.
-* Amount: The total amount of the transaction and each user's share.
+* Transaction Date: The date the expense was recorded for chronological tracking.
+* Category: Type of expense (e.g., groceries, rent) for added context.
+* Amount: Total transaction amount, showing each user's share.
 These details provide users with a comprehensive view of expenses, supporting more organized tracking and management.
 
-**Enhanced History View**
-* Layout: The History page layout has been updated to display each transaction in a structured format, with clear labels for the payer, recipient, date, 
-  category, and amount.
-* Sorting: Transactions are displayed chronologically by date, helping users easily review recent expenses and identify pending dues.
-* Transparency: Each entry clearly shows who paid, who owes, and the amount owed, enabling better accountability.
+**5.Enhanced History View and Analytics**
+* Layout: The History page layout displays each transaction in a clear, structured format with labels for the payer, recipient, date, category, and amount, allowing users to quickly review recent expenses and identify pending dues.
+* Monthly Expenses Breakdown: The Friends Management section now includes an Analytics option that provides a monthly breakdown of expenses by category. A stacked bar chart visualizes expenses, helping users understand spending patterns and manage finances more effectively.
+* Accessibility: This chart is accessible through the analytics option under the Friends section, allowing users to easily monitor their monthly expenses across different categories.
 
 **Backend Logic**
 * **Database Modifications:** Added a new transaction_date field to the friends_expenses table to store the date of each transaction. This supports accurate date-based tracking of expenses.
@@ -119,17 +117,20 @@ These details provide users with a comprehensive view of expenses, supporting mo
 * Displays the transaction history for the current user, summarizing shared expenses and amounts owed or due.
 
 ### UI Pages Overview
-1. friends.html
+**1. friends.html**
 * Displays friend options and manages friend-related tasks, such as adding new friends or viewing existing contacts.
 
-2. friendslist.html
+**2. friendslist.html**
 * Shows a detailed list of friends for easy access to individual contact details and expense records.
 
-3. expense.html
+**3. expense.html**
 * Provides an interface for users to enter expense details, select two friends, and specify the shared expense values.
 
-4. history.html
+**4. history.html**
 * Shows the history of expenses, with details on the total amount, who paid, and balances owed, offering transparency in transactions.
+
+**5.analytics.html**
+* The analytics.html page displays a stacked bar chart that provides a monthly breakdown of expenses categorized by type. Each bar chart represents the total expenses for a specific date, with color-coded segments indicating different categories, such as utilities rent and groceries. This visual representation helps users understand spending patterns over time, enabling them to manage their budget more effectively. The chart also includes tool tips displaying the exact amount for each category, making it easier to interpret specific expenses at a glance.
 
 ### 6. Groups Management:
 
